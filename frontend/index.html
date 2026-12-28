@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Control - Videovigilancia Municipal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librería para exportar a Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="top-bar">
+        <span>👤 Perfil Activo: <strong id="perfilActual">Operador Luis Rojas</strong></span>
+        <button onclick="cambiarPerfil()" style="padding: 5px 10px; font-size:12px;">Cambiar Operador</button>
+    </div>
+
+    <div class="container">
+        <h1>📡 Centro de Control - Despacho de Incidentes</h1>
+
+        <div class="card">
+            <h2>🚨 Registrar / Complementar Evento</h2>
+            <form id="formIncidente">
+                
+                <div class="form-grid">
+                    <!-- SECCIÓN 1: DATOS DEL EVENTO -->
+                    <div class="form-section">
+                        <h3>1. Datos del Evento</h3>
+                        <div class="form-group">
+                            <label>Tipo de Incidente:</label>
+                            <select id="tipo" required>
+                                <option value="Robo / Hurto">Robo / Hurto</option>
+                                <option value="Accidente de Tránsito">Accidente de Tránsito</option>
+                                <option value="Alteración del Orden">Alteración del Orden Público</option>
+                                <option value="Sospechoso">Persona Sospechosa</option>
+                                <option value="Violencia">Violencia / Riña</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación exacta:</label>
+                            <input type="text" id="ubicacion" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono Contribuyente:</label>
+                            <input type="text" id="telefonoContribuyente" placeholder="Ej. 999888777">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción del hecho:</label>
+                            <textarea id="descripcion" rows="3" placeholder="Detalles de la llamada..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Gravedad:</label>
+                            <select id="gravedad" required>
+                                <option value="Alta">Alta</option>
+                                <option value="Media">Media</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 2: TIEMPOS Y PERSONAL -->
+                    <div class="form-section">
+                        <h3>2. Tiempos y Personal</h3>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Hora Evento:</label>
+                                <input type="time" id="horaEvento">
+                            </div>
+                            <div class="form-group half">
+                                <label>Hora Recepción:</label>
+                                <input type="time" id="horaRecepcion" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Op. Cámara / Sector:</label>
+                            <input type="text" id="operadorCamara">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado de Visualización:</label>
+                            <select id="estadoVisualizacion">
+                                <option value="Óptima por una cámara">Óptima (Una cámara)</option>
+                                <option value="Óptima por varias cámaras">Óptima (Varias cámaras)</option>
+                                <option value="Bloqueo visual parcial">Bloqueo visual parcial</option>
+                                <option value="Cámara inoperativa cercana">Cámara inoperativa cercana</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 3: DESPACHO Y CIERRE -->
+                    <div class="form-section">
+                        <h3>3. Despacho y Seguimiento</h3>
+                        <div class="form-group">
+                            <label>Unidad Asignada (Móvil / GIR):</label>
+                            <input type="text" id="unidadAsignada" placeholder="Ej. Móvil 05, Grupo GIR">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Conductor:</label>
+                                <input type="text" id="conductor">
+                            </div>
+                            <div class="form-group half">
+                                <label>¿Integrado (Policía)?:</label>
+                                <select id="integradoPolicia">
+                                    <option value="No">No</option>
+                                    <option value="Sí">Sí</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Op. Radio (Coordinación):</label>
+                            <input type="text" id="operadorRadio">
+                        </div>
+                        <div class="form-group">
+                            <label>Supervisor de Turno:</label>
+                            <input type="text" id="supervisor">
+                        </div>
+                        <div class="form-group">
+                            <label>Escalado a:</label>
+                            <select id="escaladoA">
+                                <option value="Solo Serenazgo">Solo Serenazgo</option>
+                                <option value="Comisaría">Comisaría PNP</option>
+                                <option value="Bomberos">Bomberos / Ambulancia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" class="btn-secundario" onclick="cargarIncidentes()">🔄 Actualizar Monitor</button>
+                    <button type="submit" class="btn-guardar">Registrar / Complementar Reporte</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="header-tabla">
+                <h2>📋 Monitor de Incidentes en Curso</h2>
+                <button class="btn-excel" onclick="exportarExcel()">Descargar Reporte (Excel)</button>
+            </div>
+            <div class="table-responsive">
+                <table id="tablaReporte">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Recepción</th>
+                            <th>Tipo / Ubicación</th>
+                            <th>Despacho</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaIncidentes">
+                        <!-- Datos aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para Edición Rápida y Cierre -->
+    <div id="modalEdicion" class="modal">
+        <div class="modal-content" style="width: 500px;">
+            <h3>Editar / Cerrar Incidente #<span id="editId"></span></h3>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Unidad Asignada:</label>
+                    <input type="text" id="editUnidad">
+                </div>
+                <div class="form-group half">
+                    <label>Escalado a:</label>
+                    <select id="editEscalado">
+                        <option value="Solo Serenazgo">Solo Serenazgo</option>
+                        <option value="Comisaría">Comisaría PNP</option>
+                        <option value="Bomberos">Bomberos / Ambulancia</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Notas Extra / Complemento de información:</label>
+                <textarea id="editNotas" rows="3"></textarea>
+            </div>
+            
+            <hr style="border-color:#2b3553; margin:15px 0;">
+            
+            <div class="form-row" style="align-items: flex-end;">
+                <div class="form-group half">
+                    <label>Cambiar Estado:</label>
+                    <select id="editEstado">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Atendido">Atendido / Cerrado</option>
+                        <option value="Falsa Alarma">Falsa Alarma</option>
+                    </select>
+                </div>
+                <div class="form-group half">
+                    <label>Hora de Fin (Si se cierra):</label>
+                    <input type="time" id="editHoraFin">
+                </div>
+            </div>
+
+            <div style="margin-top: 15px; text-align:right;">
+                <button onclick="cerrarModalEdicion()" class="btn-secundario">Cancelar</button>
+                <button onclick="guardarEdicion()" class="btn-guardar" style="width:auto;">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #1e1e2f; 
+    color: #ffffff; 
+    margin: 0; 
+    padding: 20px; 
+}
+.container { max-width: 1000px; margin: 0 auto; }
+h1, h2 { color: #00d2ff; }
+.card { 
+    background: #27293d; 
+    padding: 20px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+}
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; color: #9a9a9a; }
+input, select { 
+    width: 100%; 
+    padding: 10px; 
+    border-radius: 4px; 
+    border: 1px solid #2b3553; 
+    background: #1d253b; 
+    color: white; 
+    box-sizing: border-box; 
+}
+button { 
+    background: #00d2ff; 
+    color: #1e1e2f; 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    margin-right: 5px;
+}
+button:hover { background: #00a3cc; }
+.btn-peligro { background: #ff4d4d; color: white; }
+.btn-peligro:hover { background: #cc0000; }
+.btn-exito { background: #00bf9a; color: white; }
+.btn-exito:hover { background: #008f73; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #2b3553; }
+th { background: #1d253b; color: #00d2ff; }
+.estado-pendiente { color: #ff8d72; font-weight: bold; }
+.estado-atendido { color: #00bf9a; font-weight: bold; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.form-section {
+    background: #1d253b;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 3px solid #00d2ff;
+}
+.form-section h3 {
+    color: #9a9a9a;
+    font-size: 14px;
+    margin-top: 0;
+    border-bottom: 1px solid #2b3553;
+    padding-bottom: 5px;
+}
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+.half { width: 50%; }
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #2b3553;
+    background: #1d253b;
+    color: white;
+    resize: vertical;
+    box-sizing: border-box;
+}
+.btn-guardar { background: #e14eca; width: 100%; padding: 12px; font-size: 16px; }
+.btn-guardar:hover { background: #ba32a4; }
+.header-tabla { display: flex; justify-content: space-between; align-items: center; }
+.btn-excel { background: #28a745; }
+.btn-excel:hover { background: #218838; }
+.table-responsive { overflow-x: auto; }
+
+/* Estilos para el Modal de Cierre */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+.modal-content {
+    background-color: #27293d;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #2b3553;
+    width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.top-bar {
+    background: #27293d;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00d2ff;
+    margin-bottom: 20px;
+}
+.top-bar span { color: #9a9a9a; }
+.top-bar strong { color: #fff; margin-left: 5px; }
+
+/* Asegúrate de que el modal content tenga flex o display block */
+#modalEdicion .modal-content {
+    background-color: #27293d;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #2b3553;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.estado-falsa { color: #9a9a9a; font-weight: bold; text-decoration: line-through; }
+.btn-secundario { background: #6c757d; color: white; }

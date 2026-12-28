@@ -1,0 +1,19 @@
+# Variables de entorno y secretos
+.env
+**/.env
+
+# Compilados de Maven y Java
+target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Archivos de IDE y sistema
+.idea/
+**/.idea/
+*.iml
+.vscode/
+HELP.md
+.DS_Store
+Thumbs.db
